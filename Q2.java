@@ -1,15 +1,26 @@
-public static void main(String[] args) {
-        int n = 3;
-        int[] initialValues = {20, 30, 40};
-        int x = 10;
-        int y = 50;
+import java.util.Scanner;
+
+public class Q2 {
+    static class Node {
+        int val;
+        Node prev;
+        Node next;
+
+        Node(int val) {
+            this.val = val;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
 
         Node head = null;
         Node tail = null;
 
-        for (int val : initialValues) {
-            Node newNode = new Node(val);
-            if (head == null) {
+        for (int i = 0; i < n; i++) {
+            Node newNode = new Node(sc.nextInt());
+            if (head == null || tail == null) {
                 head = tail = newNode;
             } else {
                 tail.next = newNode;
@@ -17,6 +28,10 @@ public static void main(String[] args) {
                 tail = newNode;
             }
         }
+
+        int x = sc.nextInt();
+        int y = sc.nextInt();
+        sc.close();
 
         Node frontNode = new Node(x);
         if (head == null) {
@@ -50,3 +65,4 @@ public static void main(String[] args) {
         }
         System.out.println();
     }
+}

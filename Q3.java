@@ -1,53 +1,72 @@
+import java.util.Scanner;
 
-class Node {
-    int val;
-    Node next, prev;
-}
+public class Q3 {
+    static class Node {
+        int val;
+        Node next, prev;
 
-public class Main {
+        Node(int val) {
+            this.val = val;
+        }
+    }
+
     static Node insertAfterK(Node head, int x, int p) {
-        Node newNode = new Node();
-        newNode.val = x;
-        newNode.next = null;
-        newNode.prev = null;
+        Node newNode = new Node(x);
 
         Node temp = head;
-        int c = 0;
-        while (c++ < p && temp != null) temp = temp.next;
+        for (int c = 0; c < p && temp != null; c++) {
+            temp = temp.next;
+        }
 
         if (temp != null) {
             Node nextNode = temp.next;
             newNode.next = nextNode;
             newNode.prev = temp;
             temp.next = newNode;
-            if (nextNode != null) nextNode.prev = newNode;
+            if (nextNode != null) {
+                nextNode.prev = newNode;
+            }
         }
         return head;
     }
 
     public static void main(String[] args) {
-        Node n1 = new Node(); n1.val = 10;
-        Node n2 = new Node(); n2.val = 20;
-        Node n3 = new Node(); n3.val = 40;
-        Node n4 = new Node(); n4.val = 50;
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
 
-        n1.next = n2; n2.prev = n1;
-        n2.next = n3; n3.prev = n2;
-        n3.next = n4; n4.prev = n3;
+        Node head = null;
+        Node tail = null;
 
-        Node head = insertAfterK(n1, 30, 1);
+        for (int i = 0; i < n; i++) {
+            Node newNode = new Node(sc.nextInt());
+            if (head == null || tail == null) {
+                head = tail = newNode;
+            } else {
+                tail.next = newNode;
+                newNode.prev = tail;
+                tail = newNode;
+            }
+        }
 
-        Node temp = head, tail = null;
+        int x = sc.nextInt();
+        int p = sc.nextInt();
+        sc.close();
+
+        head = insertAfterK(head, x, p);
+
+        Node temp = head;
+        tail = null;
         while (temp != null) {
-            System.out.print(temp.val + " ");
+            System.out.print(temp.val + (temp.next != null ? " " : ""));
             tail = temp;
             temp = temp.next;
         }
         System.out.println();
 
         while (tail != null) {
-            System.out.print(tail.val + " ");
+            System.out.print(tail.val + (tail.prev != null ? " " : ""));
             tail = tail.prev;
         }
+        System.out.println();
     }
 }
